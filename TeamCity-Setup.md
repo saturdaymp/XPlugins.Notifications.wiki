@@ -41,9 +41,16 @@ The overall process for the build is:
 
   If the parameters don't exist they can be created in the Parameters section of the project.  The MacPassword parameter should be setup as a password field.
 
+# Adding the Project to the Build Pool
+We need to tell TeamCity to use the VS2015 pool to compile this project.
+
+1. Open up the Agents page then choose Pools.
+
+2. Click the Assign Projects button in the VS2015 pool to move the XPlugins.Notifications project to that pool.  Don't forget to dissociate it with the default pool.
+
 
 # What's Left?
-Currently there are no tests or NuGet package but once they are added to the project this page will be updated.
+You should not be able to click run the project in TeamCity and the project should compile successfully.  Currently there are no tests or NuGet package but once they are added to the project this page will be updated.
 
 
 
