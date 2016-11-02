@@ -6,6 +6,7 @@ Create a new project by logging into the TeamCity and navigating to the Administ
 
 [[Images/TeamCity-Setup/TeamCityCreateNewGitHubProject.png]]
 
+### Setup OAuth
 Click the register TeamCity link to setup OAuth.  Make sure you are setting up the OAuth for Saturday MP and not your personal account.
 
 [[Images/TeamCity-Setup/TeamCityClickRegisterOnGitHub.png]]
@@ -18,11 +19,12 @@ Register the TeamCity build server on GitHub.  Then copy over the tokens generat
 
 [[Images/TeamCity-Setup/TeamCityAddConnectionFilledIn.png]]
 
+### Create Project
 Put the new project under the root project and sign into GitHub.  You might be prompted to authorise the application to access GitHub and prompted for your GitHub password.
 
-[[Images/TeamCity-Setup/GitHubConfirmAuthorization.png]]
-
 [[Images/TeamCity-Setup/TeamCityChooseGitHubRepo.png]]
+
+[[Images/TeamCity-Setup/GitHubConfirmAuthorization.png]]
 
 [[Images/TeamCity-Setup/TeamCityGitHubAuthorizationSuccess.png]]
 
@@ -59,16 +61,19 @@ The overall process for the build is:
 - Run Tests.
 - Create NuGet package.
 
+### GitVersion Build Step
 The first step uses the GitVersion build runner.  If it's not installed then get it [here](https://gitversion.readthedocs.io/en/latest/build-server-support/build-server/teamcity/).  Leave most of the runners as default but make sure the Update TeamCity Build Version, Update Assembly Files and Update GitVersion checkboxes are checked.
 
 [[Images/TeamCity-Setup/TeamCityGitVersionBuildRunner.png]]
 
 [[Images/TeamCity-Setup/TeamCityGitVersionUpdateCheckboxes.png]]
 
+### NuGet Build Step
 For the next build step choose NuGet Installer runner.  Everything can stay as default but make sure you set the Path to Solution File.
 
 [[Images/TeamCity-Setup/TeamCityNuGetBuildStep.png]]
 
+### Compile Build Step
 Setup the compile setup next.  This uses the Visual Studio (sln) runner.  You will have to tell it where the Solution File is and also set some [command line parameters](https://msdn.microsoft.com/en-us/library/ms164311.aspx).  Most of these parameters are required to [find the Mac](https://developer.xamarin.com/guides/ios/getting_started/installation/windows/connecting-to-mac/) when compiling iOS projects.  The m:2 says to use 2 CPUs when doing the build to allow iOS projects to be compiled remotely as the rest of the build happens.
 
 [[Images/TeamCity-Setup/TeamCityCompileBuildStep.png]]
@@ -78,9 +83,7 @@ If the parameters don't exist they can be created in the Parameters section of t
 [[Images/TeamCity-Setup/TeamCityMacParameters.png]]
 
 # Adding the Project to the Build Pool
-We need to tell TeamCity to use the VS2015 pool to compile this project.
-
-Open up the Agents page then choose Pools.
+We need to tell TeamCity to use the VS2015 pool to compile this project.  Open up the Agents page then choose Pools.
 
 [[Images/TeamCity-Setup/TeamCityAssignAgents.png]]
 
