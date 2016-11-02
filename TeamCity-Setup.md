@@ -1,1 +1,46 @@
-<Steps to be added.>
+This guide assumes you have TeamCity installed and a build agent installed on a Windows computer that can build Xamarin projects.  The build agent should also have access to a Mac to compile the iOS parts.
+
+# Creating the Project
+
+1. Create a new project by logging into the TeamCity and navigating to the Administration page a pick projects.  Then click Create Project button.
+
+2. Click the register TeamCity link to setup OAuth.  Make sure you are setting up the OAuth for Saturday MP and not your personal account.
+
+3. Register the TeamCity build server on GitHub.  Then copy over the tokens generated tokens to create the connection.
+
+4. Put the new project under the root project and sign into GitHub.  You might be prompted to authorise the application to access GitHub and prompted for your GitHub password.
+
+5. Now set the name of the project and build.  If it auto detects any build steps you can ignore them and/or delete them.
+
+# Version Control Setup
+
+Now lets being the TeamCity setup.  For now we will ignore the General Settings bug return their later to setup the artifacts.  Start with the Version Control Settings. 
+
+1 .You can use the defaults but make sure the Clean Build checkbox is checked.  Also set the Username Style to Author Name and Email.
+
+2. Click to edit the actual link and again you can leave most of the defaults as is but need to change the Branch Specifications and Use Tags as Branches.  This setup lets us use [GitVersion](https://gitversion.readthedocs.io/en/latest/).
+
+  We will also need to update the authentication to use SSH key.  The key should already exists and creating it is outside scope.  If you don't have a key you just use your GitHub login information.
+
+# Build Steps
+
+The overall process for the build is:
+
+- Determine the version.
+- Update assembly files with version.
+- Install NuGet packages.
+- Compile.
+- Run Tests.
+- Create NuGet package.
+
+1. The first step uses the GitVersion build runner.  If it's not installed then get it [here](https://gitversion.readthedocs.io/en/latest/build-server-support/build-server/teamcity/).  Leave most of the runners as default but make sure the Update TeamCity Build Version, Update Assembly Files and Update GitVersion checkboxes are checked.
+
+2. For the next build step choose NuGet Installer runner.  Everything can stay as default but make sure you set the Path to Solution File.
+
+3. Setup the compile setup next.  This uses the Visual Studio (sln) runner.  
+
+
+
+
+
+
