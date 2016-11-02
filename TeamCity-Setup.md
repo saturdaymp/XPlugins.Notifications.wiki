@@ -2,38 +2,52 @@ This guide assumes you have [TeamCity](https://www.jetbrains.com/teamcity/) inst
 
 # Creating the Project
 
-1. Create a new project by logging into the TeamCity and navigating to the Administration page a pick projects.  Then click Create Project button.
+Create a new project by logging into the TeamCity and navigating to the Administration page a pick projects.  Then click Create Project button.
 
 [[Images/TeamCity-Setup/TeamCityCreateNewGitHubProject.png]]
 
-2. Click the register TeamCity link to setup OAuth.  Make sure you are setting up the OAuth for Saturday MP and not your personal account.
+Click the register TeamCity link to setup OAuth.  Make sure you are setting up the OAuth for Saturday MP and not your personal account.
 
 [[Images/TeamCity-Setup/TeamCityClickRegisterOnGitHub.png]]
 
 [[Images/TeamCity-Setup/GitHubRegisterOAuthApp.png]]
 
-3. Register the TeamCity build server on GitHub.  Then copy over the tokens generated tokens to create the connection.
+Register the TeamCity build server on GitHub.  Then copy over the tokens generated tokens to create the connection.
 
 [[Images/TeamCity-Setup/GitHubOAuthTokens.png]]
 
 [[Images/TeamCity-Setup/TeamCityAddConnectionFilledIn.png]]
 
-4. Put the new project under the root project and sign into GitHub.  You might be prompted to authorise the application to access GitHub and prompted for your GitHub password.
+Put the new project under the root project and sign into GitHub.  You might be prompted to authorise the application to access GitHub and prompted for your GitHub password.
 
+[[GitHubConfirmAuthorization.png]]
 
+[[TeamCityChooseGitHubRepo.png]]
 
-5. Now set the name of the project and build.  If it auto detects any build steps you can ignore them and/or delete them.
+[[TeamCityGitHubAuthorizationSuccess.png]]
+
+Now set the name of the project and build.  If it auto detects any build steps you can ignore them and/or delete them.
+
+[[TeamCitySetProjectName.png]]
+
+[[TeamCityProjectCreated.png]]
 
 # Version Control Setup
 
 Now lets being the TeamCity setup.  For now we will ignore the General Settings bug return their later to setup the artifacts.  Start with the Version Control Settings. 
 
-1 .You can use the defaults but make sure the Clean Build checkbox is checked.  Also set the Username Style to Author Name and Email.
+You can use the defaults but make sure the Clean Build checkbox is checked.  Also set the Username Style to Author Name and Email.
 
-2. Click to edit the actual link and again you can leave most of the defaults as is but need to change the Branch Specifications and Use Tags as Branches.  This setup lets us use [GitVersion](https://gitversion.readthedocs.io/en/latest/).
+[[TeamCityVersionControlSettings.png]]
 
-  We will also need to update the authentication to use SSH key.  The key should already exists and creating it is outside scope.  If you don't have a key you just use your GitHub login information.
+Click to edit the actual link and again you can leave most of the defaults as is but need to change the Branch Specifications and Use Tags as Branches.  This setup lets us use [GitVersion](https://gitversion.readthedocs.io/en/latest/).
 
+[[TeamCityVersionControlSetBranches.png]]
+
+We will also need to update the authentication to use SSH key.  The key should already exists and creating it is outside scope.  If you don't have a key you just use your GitHub login information.
+
+[[TeamCityVersionControlSSHKey.png]]
+  
 # Build Steps
 
 The overall process for the build is:
@@ -45,24 +59,40 @@ The overall process for the build is:
 - Run Tests.
 - Create NuGet package.
 
-1. The first step uses the GitVersion build runner.  If it's not installed then get it [here](https://gitversion.readthedocs.io/en/latest/build-server-support/build-server/teamcity/).  Leave most of the runners as default but make sure the Update TeamCity Build Version, Update Assembly Files and Update GitVersion checkboxes are checked.
+The first step uses the GitVersion build runner.  If it's not installed then get it [here](https://gitversion.readthedocs.io/en/latest/build-server-support/build-server/teamcity/).  Leave most of the runners as default but make sure the Update TeamCity Build Version, Update Assembly Files and Update GitVersion checkboxes are checked.
 
-2. For the next build step choose NuGet Installer runner.  Everything can stay as default but make sure you set the Path to Solution File.
+[[TeamCityGitVersionBuildRunner.png]]
 
-3. Setup the compile setup next.  This uses the Visual Studio (sln) runner.  You will have to tell it where the Solution File is and also set some [command line parameters](https://msdn.microsoft.com/en-us/library/ms164311.aspx).  Most of these parameters are required to [find the Mac](https://developer.xamarin.com/guides/ios/getting_started/installation/windows/connecting-to-mac/) when compiling iOS projects.  The m:2 says to use 2 CPUs when doing the build to allow iOS projects to be compiled remotely as the rest of the build happens.
+[[TeamCityGitVersionUpdateCheckboxes.png]]
 
-  If the parameters don't exist they can be created in the Parameters section of the project.  The MacPassword parameter should be setup as a password field.
+For the next build step choose NuGet Installer runner.  Everything can stay as default but make sure you set the Path to Solution File.
+
+[[TeamCityNuGetBuildStep.png]]
+
+Setup the compile setup next.  This uses the Visual Studio (sln) runner.  You will have to tell it where the Solution File is and also set some [command line parameters](https://msdn.microsoft.com/en-us/library/ms164311.aspx).  Most of these parameters are required to [find the Mac](https://developer.xamarin.com/guides/ios/getting_started/installation/windows/connecting-to-mac/) when compiling iOS projects.  The m:2 says to use 2 CPUs when doing the build to allow iOS projects to be compiled remotely as the rest of the build happens.
+
+[[TeamCityCompileBuildStep.png]]
+
+If the parameters don't exist they can be created in the Parameters section of the project.  The MacPassword parameter should be setup as a password field.
+
+[[TeamCityMacParameters.png]]
 
 # Adding the Project to the Build Pool
 We need to tell TeamCity to use the VS2015 pool to compile this project.
 
-1. Open up the Agents page then choose Pools.
+Open up the Agents page then choose Pools.
 
-2. Click the Assign Projects button in the VS2015 pool to move the XPlugins.Notifications project to that pool.  Don't forget to dissociate it with the default pool.
+[[TeamCityAssignAgents.png]]
 
+Click the Assign Projects button in the VS2015 pool to move the XPlugins.Notifications project to that pool.  Don't forget to dissociate it with the default pool.
+
+[[TeamCityAssignAgentsDissociate.png]]
 
 # What's Left?
+
 You should not be able to click run the project in TeamCity and the project should compile successfully.  Currently there are no tests or NuGet package but once they are added to the project this page will be updated.
+
+TeamCitySuccessfulBuild.png
 
 
 
