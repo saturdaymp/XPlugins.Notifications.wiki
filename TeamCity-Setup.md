@@ -1,4 +1,4 @@
-This guide assumes you have TeamCity installed and a build agent installed on a Windows computer that can build Xamarin projects.  The build agent should also have access to a Mac to compile the iOS parts.
+This guide assumes you have [TeamCity](https://www.jetbrains.com/teamcity/) installed and a build agent installed on a Windows computer that can build [Xamarin projects](Building).  The build agent should also have access to a Mac to compile the iOS parts.
 
 # Creating the Project
 
@@ -37,7 +37,15 @@ The overall process for the build is:
 
 2. For the next build step choose NuGet Installer runner.  Everything can stay as default but make sure you set the Path to Solution File.
 
-3. Setup the compile setup next.  This uses the Visual Studio (sln) runner.  
+3. Setup the compile setup next.  This uses the Visual Studio (sln) runner.  You will have to tell it where the Solution File is and also set some [command line parameters](https://msdn.microsoft.com/en-us/library/ms164311.aspx).  Most of these parameters are required to [find the Mac](https://developer.xamarin.com/guides/ios/getting_started/installation/windows/connecting-to-mac/) when compiling iOS projects.  The m:2 says to use 2 CPUs when doing the build to allow iOS projects to be compiled remotely as the rest of the build happens.
+
+  If the parameters don't exist they can be created in the Parameters section of the project.  The MacPassword parameter should be setup as a password field.
+
+
+# What's Left?
+Currently there are no tests or NuGet package but once they are added to the project this page will be updated.
+
+
 
 
 
