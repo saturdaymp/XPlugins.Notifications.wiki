@@ -4,9 +4,17 @@ This guide assumes you have [TeamCity](https://www.jetbrains.com/teamcity/) inst
 
 1. Create a new project by logging into the TeamCity and navigating to the Administration page a pick projects.  Then click Create Project button.
 
+[[Images/TeamCityCreateNewGitHubProject.png]]
+
 2. Click the register TeamCity link to setup OAuth.  Make sure you are setting up the OAuth for Saturday MP and not your personal account.
 
+[[Images/TeamCityClickRegisterOnGitHub.png]]
+
+[[Images/GitHubRegisterOAuthApp.png]]
+
 3. Register the TeamCity build server on GitHub.  Then copy over the tokens generated tokens to create the connection.
+
+
 
 4. Put the new project under the root project and sign into GitHub.  You might be prompted to authorise the application to access GitHub and prompted for your GitHub password.
 
