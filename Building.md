@@ -17,3 +17,14 @@ XPlugins.Notifications uses TeamCity for continuous integration.  You can find t
 * TeamCity 10.0.2 or higher.
 * Windows 10 with TeamCity build agent
   * Same requirements as local workstation above
+  
+# NuSpec
+The nupec file to create the NuGet package is a standard package but needs a bit of extra work to setup the platform specific files.  For example the Android DLLs should only be copied ot Andriod projects.  This is handled by setting up targets for the various DLLs in the files section:
+
+`
+<files>
+	<file src="SaturdayMP.XPlugins.Notifications.Droid\bin\Release\SaturdayMP.XPlugins.Notifications.Droid.dll" target="lib\MonoAndroid10\SaturdayMP.XPlugins.Notifications.Droid.dll" />
+    <file src="SaturdayMP.XPlugins.Notifications\bin\Release\SaturdayMP.XPlugins.Notifications.dll" target="lib\portable-net45+wp8+wpa81+win8+MonoAndroid10+MonoTouch10+Xamarin.iOS10+UAP10\SaturdayMP.XPlugins.Notifications.dll" />
+</files>
+`
+Notice the target part?  Click for a full list of [NuGet targets](https://docs.nuget.org/ndocs/create-packages/supporting-multiple-target-frameworks) and [Xamarin NuGet targets](https://developer.xamarin.com/guides/cross-platform/advanced/nuget/).

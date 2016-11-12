@@ -82,6 +82,11 @@ If the parameters don't exist they can be created in the Parameters section of t
 
 [[Images/TeamCity-Setup/TeamCityMacParameters.png]]
 
+### NuGet Package Build Step
+Create the NuGet package for the plugin.  Use the default TeamCity Create NuGet Package runner.  Point to the existing nuspec file and put the created nuget package in a nuget folder.
+
+[[Images/TeamCity-Setup/TeamCityCreateNuGetPackage.png]]
+
 # Adding the Project to the Build Pool
 We need to tell TeamCity to use the VS2015 pool to compile this project.  Open up the Agents page then choose Pools.
 
