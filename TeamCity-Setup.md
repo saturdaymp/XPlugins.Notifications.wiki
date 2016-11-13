@@ -83,9 +83,17 @@ If the parameters don't exist they can be created in the Parameters section of t
 [[Images/TeamCity-Setup/TeamCityMacParameters.png]]
 
 ### NuGet Package Build Step
-Create the NuGet package for the plugin.  Use the default TeamCity Create NuGet Package runner.  Point to the existing nuspec file and put the created nuget package in a nuget folder.
+Get the version for the NuGet pacakge from GitVersion.  To do this create a empty parameter called [GitVersion.NuGetVersion] (http://gitversion.readthedocs.io/en/latest/build-server-support/build-server/teamcity/#running-inside-teamcity).
+
+[[Images/TeamCity-Setup/TeamCityGitVersionNuSpecVersionParameter.png]]
+
+Create the NuGet package for the plugin.  Use the default TeamCity Create NuGet Package runner and point to the existing nuspec file and put the created nuget package in a nuget folder.
 
 [[Images/TeamCity-Setup/TeamCityCreateNuGetPackage.png]]
+
+Also set the version of the NuGet package using the newly created GitVersion.NuGetVersion.  This assumes the NuSpec file has the version property set to be a [replacment token](https://docs.nuget.org/ndocs/schema/nuspec#replacement-tokens) (i.e. $version$).
+
+[[Images/TeamCity-Setup/TeamCityCreateNuGetPackageCmdLine.png]]
 
 # Adding the Project to the Build Pool
 We need to tell TeamCity to use the VS2015 pool to compile this project.  Open up the Agents page then choose Pools.
