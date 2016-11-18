@@ -95,6 +95,13 @@ Also set the version of the NuGet package using the newly created GitVersion.NuG
 
 [[Images/TeamCity-Setup/TeamCityCreateNuGetPackageCmdLine.png]]
 
+### Publish to MyGet
+Publish our unstable or alpha builds to MyGet.  The stable versions will be published to NuGet as well as MyGet.
+
+Create a NuGet Publish build step and set it up as shown.  The package is the one created in the previous step.  You get the API key from the MyGet feed.
+
+[[Images/TeamCity-Setup/TeamCityMyGetPublishBuildStep.png]]
+
 # Adding the Project to the Build Pool
 We need to tell TeamCity to use the VS2015 pool to compile this project.  Open up the Agents page then choose Pools.
 
