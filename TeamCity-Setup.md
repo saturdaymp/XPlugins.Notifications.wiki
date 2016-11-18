@@ -74,7 +74,7 @@ For the next build step choose NuGet Installer runner.  Everything can stay as d
 [[Images/TeamCity-Setup/TeamCityNuGetBuildStep.png]]
 
 ### Compile Build Step
-Setup the compile setup next.  This uses the Visual Studio (sln) runner.  You will have to tell it where the Solution File is and also set some [command line parameters](https://msdn.microsoft.com/en-us/library/ms164311.aspx).  Most of these parameters are required to [find the Mac](https://developer.xamarin.com/guides/ios/getting_started/installation/windows/connecting-to-mac/) when compiling iOS projects.  The m:2 says to use 2 CPUs when doing the build to allow iOS projects to be compiled remotely as the rest of the build happens.
+Setup the compile setup next.  This uses the Visual Studio (sln) runner.  You will have to tell it where the Solution File and also some settings to compile iOS.  First change the project type to iPhone and then set the [command line parameters](https://msdn.microsoft.com/en-us/library/ms164311.aspx).  Most of these parameters are required to [find the Mac](https://developer.xamarin.com/guides/ios/getting_started/installation/windows/connecting-to-mac/) when compiling iOS projects.  The m:2 says to use 2 CPUs when doing the build to allow iOS projects to be compiled remotely as the rest of the build happens.
 
 [[Images/TeamCity-Setup/TeamCityCompileBuildStep.png]]
 
